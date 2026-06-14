@@ -1,0 +1,7 @@
+venv/
+data/
+models/
+**pycache**/
+static/uploads/
+*.h5
+*.keras

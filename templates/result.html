@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Prediction Result</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+    text-align:center;
+    padding-top:50px;
+}
+
+.card{
+    width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.15);
+}
+
+.result{
+    font-size:32px;
+    color:#1f4e79;
+}
+
+.bar{
+    width:100%;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.fill{
+    height:25px;
+}
+
+.pneumonia{
+    background:#e74c3c;
+}
+
+.normal{
+    background:#2ecc71;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Prediction Result</h1>
+<img
+    src="{{ image_path }}"
+    width="300"
+    style="
+        border-radius:10px;
+        margin-bottom:20px;
+        box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+    "
+>
+
+<h2 class="result">
+Disease Prediction:
+{{ prediction }}
+</h2>
+<h3>
+Raw Confidence: {{ confidence }}
+</h3>
+
+<hr>
+
+<h3>
+Pneumonia Probability: {{ pneumonia }}%
+</h3>
+
+<div class="bar">
+    <div class="fill pneumonia" data-width="{{ pneumonia }}"></div>
+</div>
+
+<h3>
+Normal Probability: {{ normal }}%
+</h3>
+
+<div class="bar">
+    <div class="fill normal" data-width="{{ normal }}"></div>
+</div>
+
+<br>
+
+<a href="/">
+Try Another Image
+</a>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var pneumoniaBar = document.querySelector(".fill.pneumonia");
+    var normalBar = document.querySelector(".fill.normal");
+    if (pneumoniaBar) pneumoniaBar.style.width = pneumoniaBar.dataset.width + "%";
+    if (normalBar) normalBar.style.width = normalBar.dataset.width + "%";
+});
+</script>
+
+</body>
+
+</html>
